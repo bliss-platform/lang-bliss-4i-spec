@@ -1,0 +1,7 @@
+The first plan was to create actions, but then I realized
+we have two (or in future, potentially more) structures
+that groups function headers.
+
+So function signature group creates a general structure
+that, then, can be extended in later papers to create logical
+cohesion instead of creating one concept for each.

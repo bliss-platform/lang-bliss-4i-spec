@@ -1,0 +1,80 @@
+# Design Note — Type Admissibility and Operational Semantics
+
+## 1. Scope of Type Admissibility
+
+Within the foundational type system of Bliss, type admissibility is defined exclusively as a membership condition:
+
+$$
+G \in \mathcal{T}(d)
+$$
+
+where $d = (X,F_1,\ldots,F_n)$ is a parameterized dimension and $\mathcal{T}(d)$ is its admissible type expression domain.
+
+This condition determines whether a mathematical object $G$ may occupy the type expression component of a type construct. It does not establish any relation between the declared construct and its potential values.
+
+## 2. Separation of Type and Value Admissibility
+
+Type admissibility must not be confused with value admissibility, assignment compatibility, or operational validity.
+
+The type system is responsible for defining:
+
+- Structural well-formedness of type constructs.
+- Admissibility of dimension modifiers.
+- Admissibility of type expressions under parameterized dimensions.
+- Structural constraints established by individual dimensions.
+
+The type system does not independently determine:
+
+- Which values may be assigned to a construct.
+- Whether two constructs are assignment-compatible.
+- Whether a conversion between constructs is permitted.
+- Whether a particular operation may be performed.
+- How a construct or its underlying representation is interpreted during an operation.
+
+These relations are to be established independently by future operator specifications.
+
+## 3. Existential Quantification in Index Domains
+
+Consider the function index domain:
+
+$$
+\mathcal{I}_{fh} =
+\left\{
+(G,S) \mid \exists M : (M,G,S)\in\mathfrak{F}_0
+\right\}
+$$
+
+where $S$ denotes the ordered sequence of constituent type constructs.
+
+The existential quantifier establishes a condition for membership in the projected domain. It does not impose uniqueness upon the quantified identifier $M$.
+
+Consequently, multiple distinct function header descriptions may project onto the same structural pair $(G,S)$.
+
+The projection neither selects a particular function header nor establishes a binding between a declared function type construct and a function header identifier.
+
+Such a binding, if required, must be established through an independently specified operation or relation.
+
+## 4. Responsibility of Operators
+
+Operators may consume information established by the type system and individual dimension specifications to define their own constraints and behavior.
+
+However, operational constraints must not be implicitly inferred from type admissibility alone.
+
+The existence of an admissible type expression does not imply the existence or validity of any particular operation involving that expression.
+
+## 5. Design Decision
+
+The following separation shall be maintained throughout subsequent Bliss specifications:
+
+**Type admissibility determines the validity of a type description. Operational admissibility determines the validity of an operation involving constructs.**
+
+Neither value compatibility nor operational behavior shall be implicitly derived from type admissibility.
+
+No modification to the foundational definition of type admissibility or the existential quantification used in the function index domain is required.
+
+## References
+
+- Bliss Type System — Foundational Specification, §I.D, §II.C–§II.D.
+- Bliss Function Header Description — Dimension Specification, §III–§IV.
+- Bliss Data Type Dimension — Dimension Specification, §III.
+- Bliss Function Signature Group — Dimension Specification, §III–§IV.
